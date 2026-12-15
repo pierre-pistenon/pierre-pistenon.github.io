@@ -128,6 +128,9 @@
     .terminal-line .cmd { color: var(--text); }
     .terminal-line .out { color: var(--accent); }
     .terminal-line .comment { color: #555; }
+    .terminal-row { display: grid; grid-template-columns: 9ch 1fr; column-gap: 1.5ch; margin-bottom: 6px; }
+    .terminal-row .num { color: var(--text); white-space: nowrap; }
+    .terminal-line .note { color: var(--muted); }
     .cursor {
       display: inline-block; width: 7px; height: 1em;
       background: var(--accent); vertical-align: text-bottom;
@@ -255,6 +258,7 @@
     }
     .case-title { font-size: 1rem; font-weight: 600; }
     .case-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.75rem; }
+    .case-body u { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
     .case-expand {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem; color: var(--accent);
@@ -518,51 +522,49 @@
     Vingt-cinq ans de programmes SI complexes, recentrés sur ce qui produit de la valeur : clarifier les règles, modéliser les dépendances, fiabiliser les données, automatiser ce qui mérite de l'être. Avec l'IA là où elle accélère — et les règles métier là où elle ne suffit pas.
   </p>
 
-  <!-- Terminal — illustration du pipeline Make (pas une exécution réelle) -->
+  <!-- Terminal — illustration FINESS+ : mesures de novembre 2026 (chiffres arrondis) -->
+  <!-- FINESS-TERMINAL:DEBUT -->
   <div class="terminal">
     <div class="terminal-bar">
       <span class="dot dot-r"></span>
       <span class="dot dot-y"></span>
       <span class="dot dot-g"></span>
       <span class="terminal-bar-label"
-            data-fr="illustration du pipeline"
-            data-en="pipeline illustration">illustration du pipeline</span>
+            data-fr="Illustration : mesures de novembre 2026 — données publiques"
+            data-en="Illustration: November 2026 measurements — public data">Illustration : mesures de novembre 2026 — données publiques</span>
     </div>
     <div class="terminal-line">
       <span class="prompt">▸</span>
       <span class="cmd"
-            data-fr="Pipeline Make : audit qualité CRM"
-            data-en="Make pipeline: CRM quality audit">Pipeline Make : audit qualité CRM</span>
+            data-fr="FINESS suivi mensuel depuis juillet 2026, rapproché de Sirene et de la BAN (novembre 2026)"
+            data-en="FINESS tracked monthly since July 2026, matched against Sirene and the BAN (November 2026)">FINESS suivi mensuel depuis juillet 2026, rapproché de Sirene et de la BAN (novembre 2026)</span>
+    </div>
+    <div class="terminal-row">
+      <span class="num" data-fr="~175 000" data-en="~175,000">~175 000</span>
+      <span class="out" data-fr="établissements FINESS suivis" data-en="FINESS establishments tracked">établissements FINESS suivis</span>
+    </div>
+    <div class="terminal-row">
+      <span class="num" data-fr="~13 200" data-en="~13,200">~13 200</span>
+      <span class="out" data-fr="établissements actifs sans SIRET renseigné : l’anomalie est visible dans FINESS seul" data-en="active establishments with no SIRET recorded: the anomaly is visible in FINESS alone">établissements actifs sans SIRET renseigné : l’anomalie est visible dans FINESS seul</span>
+    </div>
+    <div class="terminal-row">
+      <span class="num" data-fr="~12 600" data-en="~12,600">~12 600</span>
+      <span class="out" data-fr="établissements actifs dont le SIRET correspond à un établissement fermé dans Sirene : l’anomalie n’apparaît qu’en croisant les deux référentiels" data-en="active establishments whose SIRET matches an establishment closed in Sirene: the anomaly only appears when the two datasets are crossed">établissements actifs dont le SIRET correspond à un établissement fermé dans Sirene : l’anomalie n’apparaît qu’en croisant les deux référentiels</span>
+    </div>
+    <div class="terminal-row">
+      <span class="num" data-fr="64,5 %" data-en="64.5%">64,5 %</span>
+      <span class="out" data-fr="des établissements actifs retrouvés dans la BAN par rapprochement de leur clé d’adresse" data-en="of active establishments found in the BAN by matching their address key">des établissements actifs retrouvés dans la BAN par rapprochement de leur clé d’adresse</span>
     </div>
     <div class="terminal-line">
-      <span class="out"
-            data-fr="→ 20 enregistrements analysés"
-            data-en="→ 20 records scanned">→ 20 enregistrements analysés</span>
-    </div>
-    <div class="terminal-line">
-      <span class="out"
-            data-fr="→ 9 anomalies détectées (email invalide, téléphone court, statut manquant)"
-            data-en="→ 9 anomalies detected (invalid email, short phone, missing status)">→ 9 anomalies détectées (email invalide, téléphone court, statut manquant)</span>
-    </div>
-    <div class="terminal-line">
-      <span class="out"
-            data-fr="→ Analyse hybride : règles métier + contextualisation IA"
-            data-en="→ Hybrid analysis: business rules + AI contextualisation">→ Analyse hybride : règles métier + contextualisation IA</span>
-    </div>
-    <div class="terminal-line">
-      <span class="out"
-            data-fr="→ Actions correctives générées ✓"
-            data-en="→ Corrective actions generated ✓">→ Actions correctives générées ✓</span>
-    </div>
-    <div class="terminal-line">
-      <span class="comment"
-            data-fr="# Enseignement clé : l'IA seule ne suffit pas. Les règles d'abord, l'IA enrichit."
-            data-en="# Key insight: AI alone isn't enough. Rules first, AI enriches."># Enseignement clé : l'IA seule ne suffit pas. Les règles d'abord, l'IA enrichit.</span>
+      <span class="note"
+            data-fr="Deux défauts de même ampleur, dont un seul est détectable dans un référentiel isolé."
+            data-en="Two defects of similar size, only one of which can be detected in a single dataset.">Deux défauts de même ampleur, dont un seul est détectable dans un référentiel isolé.</span>
     </div>
     <div class="terminal-line">
       <span class="prompt">▸</span> <span class="cursor"></span>
     </div>
   </div>
+  <!-- FINESS-TERMINAL:FIN -->
 
   <div class="hero-cta">
     <a href="https://www.linkedin.com/in/pierre-pistenon-87730a6/"
@@ -667,10 +669,13 @@
 <details class="case-card" id="cas-finess">
 <summary class="case-summary">
 <div class="case-header">
-<p class="case-title" data-fr="Référentiel FINESS+ relié à Sirene et à la Base Adresse Nationale — mesurer la qualité d&#x27;un référentiel public, mois après mois" data-en="FINESS+ linked to Sirene and the Base Adresse Nationale — measuring the quality of a public reference dataset, month after month">Référentiel FINESS+ relié à Sirene et à la Base Adresse Nationale — mesurer la qualité d'un référentiel public, mois après mois</p>
+<p class="case-title" data-fr="FINESS × Sirene × BAN — mesurer la qualité d’un référentiel public, mois après mois" data-en="FINESS × Sirene × BAN — measuring the quality of a public reference dataset, month after month">FINESS × Sirene × BAN — mesurer la qualité d’un référentiel public, mois après mois</p>
 <span class="case-num" style="background:rgba(83,197,86,0.08);border-color:#2b5a2e;color:#53c556" data-fr="DONNÉES PUBLIQUES RÉELLES" data-en="REAL PUBLIC DATA">DONNÉES PUBLIQUES RÉELLES</span>
 </div>
-<p class="case-body" data-fr="175 215 établissements FINESS sanitaires, sociaux et médico-sociaux, suivis par instantanés mensuels publiés par l&#x27;ANS (à partir de juillet 2026), puis rapprochés de Sirene (Insee) et de la Base Adresse Nationale (communes, IGN). Un résultat : 12 629 établissements actifs dans FINESS portent un SIRET qui mène à un établissement fermé dans Sirene, un défaut qui ne se voit pas, de même ampleur que l&#x27;absence de SIRET dans FINESS (13 192). Côté adresses, la clé d&#x27;adresse de FINESS permet aujourd&#x27;hui de retrouver dans la BAN 64,5 % des établissements actifs dans FINESS (67 645 sur 104 811 établissements FINESS) : premières mesures de novembre 2026." data-en="175,215 FINESS health, social and medico-social establishments, tracked through monthly snapshots published by the ANS (from July 2026), then matched against Sirene (Insee) and the Base Adresse Nationale (municipalities, IGN). One result: 12,629 establishments active in FINESS carry a SIRET that leads to an establishment closed in Sirene, a defect that goes unnoticed, of the same magnitude as the absence of a SIRET in FINESS (13,192). On addresses, the FINESS address key currently makes it possible to find 64.5% of the establishments active in FINESS in the BAN (67,645 out of 104,811 FINESS establishments): first measurements of November 2026.">175 215 établissements FINESS sanitaires, sociaux et médico-sociaux, suivis par instantanés mensuels publiés par l'ANS (à partir de juillet 2026), puis rapprochés de Sirene (Insee) et de la Base Adresse Nationale (communes, IGN). Un résultat : 12 629 établissements actifs dans FINESS portent un SIRET qui mène à un établissement fermé dans Sirene, un défaut qui ne se voit pas, de même ampleur que l'absence de SIRET dans FINESS (13 192). Côté adresses, la clé d'adresse de FINESS permet aujourd'hui de retrouver dans la BAN 64,5 % des établissements actifs dans FINESS (67 645 sur 104 811 établissements FINESS) : premières mesures de novembre 2026.</p>
+<p class="case-body" data-fr="Analyse croisée de trois référentiels publics : FINESS+ (ANS), Sirene (Insee) et Base Adresse Nationale (BAN)." data-en="Cross-analysis of three public reference datasets: FINESS+ (ANS), Sirene (Insee) and the Base Adresse Nationale (BAN).">Analyse croisée de trois référentiels publics : FINESS+ (ANS), Sirene (Insee) et Base Adresse Nationale (BAN).</p>
+<p class="case-body" data-fr="À partir des instantanés mensuels de FINESS publiés par l’ANS depuis juillet 2026, l’analyse suit ~175 000 établissements sanitaires, sociaux et médico-sociaux et mesure la cohérence de leurs identifiants et de leurs adresses avec Sirene et la BAN." data-en="Using the monthly FINESS snapshots published by the ANS since July 2026, the analysis tracks ~175,000 health, social and medico-social establishments and measures how consistent their identifiers and addresses are with Sirene and the BAN.">À partir des instantanés mensuels de FINESS publiés par l’ANS depuis juillet 2026, l’analyse suit ~175 000 établissements sanitaires, sociaux et médico-sociaux et mesure la cohérence de leurs identifiants et de leurs adresses avec Sirene et la BAN.</p>
+<p class="case-body" data-fr="Un résultat révélateur : ~12 600 établissements <u>actifs dans FINESS</u> portent un SIRET correspondant à un établissement <u>fermé dans Sirene</u>. Une anomalie invisible dans FINESS seul, d’une ampleur comparable aux ~13 200 établissements actifs sans SIRET renseigné." data-en="A revealing result: ~12,600 establishments <u>active in FINESS</u> carry a SIRET matching an establishment <u>closed in Sirene</u>. An anomaly invisible in FINESS alone, of a magnitude comparable to the ~13,200 active establishments with no SIRET recorded.">Un résultat révélateur : ~12 600 établissements <u>actifs dans FINESS</u> portent un SIRET correspondant à un établissement <u>fermé dans Sirene</u>. Une anomalie invisible dans FINESS seul, d’une ampleur comparable aux ~13 200 établissements actifs sans SIRET renseigné.</p>
+<p class="case-body" data-fr="Côté adresses, 64,5 % des établissements actifs sont retrouvés dans la BAN par rapprochement de leur clé d’adresse (67 645 sur 104 811). Premières mesures : novembre 2026." data-en="On addresses, 64.5% of active establishments are found in the BAN by matching their address key (67,645 out of 104,811). First measurements: November 2026.">Côté adresses, 64,5 % des établissements actifs sont retrouvés dans la BAN par rapprochement de leur clé d’adresse (67 645 sur 104 811). Premières mesures : novembre 2026.</p>
 <span class="case-expand"><span data-fr="Voir le détail complet" data-en="See full detail">Voir le détail complet</span> <span class="arrow">›</span></span>
 </summary>
 <div class="case-detail">
@@ -1268,9 +1273,9 @@
 <hr class="divider">
 <section id="fil-rouge">
   <p class="section-label"
-     data-fr="Vingt ans, un fil conducteur"
-     data-en="Twenty years, one thread"
-     >Vingt ans, un fil conducteur</p>
+     data-fr="Vingt-cinq ans, un fil conducteur"
+     data-en="Twenty-five years, one thread"
+     >Vingt-cinq ans, un fil conducteur</p>
 
   <h2 class="section-title"
       data-fr="Fil rouge"
@@ -1278,9 +1283,9 @@
       >Fil rouge</h2>
 
   <p class="section-sub"
-     data-fr="Du Revenue Assurance aux pipelines IA : ce qui n’a pas changé en vingt ans de missions."
-     data-en="From Revenue Assurance to AI pipelines: what hasn’t changed across twenty years of assignments."
-     >Du Revenue Assurance aux pipelines IA : ce qui n’a pas changé en vingt ans de missions.</p>
+     data-fr="Du Revenue Assurance aux pipelines IA : ce qui n’a pas changé en vingt-cinq ans passés entre les métiers et l’IT."
+     data-en="From Revenue Assurance to AI pipelines: what hasn’t changed across twenty-five years spent between business teams and IT."
+     >Du Revenue Assurance aux pipelines IA : ce qui n’a pas changé en vingt-cinq ans passés entre les métiers et l’IT.</p>
 
   <div class="approach-steps">
 
@@ -1337,9 +1342,9 @@
       >Transition &amp; repositionnement</h2>
 
   <p class="section-sub"
-     data-fr="Comment vingt ans d’analyse fonctionnelle ont conduit à un positionnement délibéré sur la Data Quality, l’automatisation et la transmission de la connaissance."
-     data-en="How twenty years of functional analysis led to a deliberate focus on Data Quality, automation and knowledge transfer."
-     >Comment vingt ans d’analyse fonctionnelle ont conduit à un positionnement délibéré sur la Data Quality, l’automatisation et la transmission de la connaissance.</p>
+     data-fr="Comment vingt-cinq ans passés entre les métiers et l’IT ont conduit à un positionnement délibéré sur la Data Quality, l’automatisation et la transmission de la connaissance."
+     data-en="How twenty-five years spent between business teams and IT led to a deliberate focus on Data Quality, automation and knowledge transfer."
+     >Comment vingt-cinq ans passés entre les métiers et l’IT ont conduit à un positionnement délibéré sur la Data Quality, l’automatisation et la transmission de la connaissance.</p>
 
 <div class="domains-pilot">
   <span class="pilot-icon">◆</span>
